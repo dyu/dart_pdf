@@ -166,13 +166,25 @@ class WidgetWrapper extends pw.ImageProvider {
     final repaintBoundary = RenderRepaintBoundary();
     final view = View.of(context);
 
+    final physicalConstraints = BoxConstraints(
+      maxWidth: computedConstraints.maxWidth,
+      maxHeight: computedConstraints.maxHeight,
+    );
     final renderView = RenderView(
       child: RenderPositionedBox(
           alignment: Alignment.center, child: repaintBoundary),
+      /*
       configuration: ViewConfiguration(
           size:
               Size(computedConstraints.maxWidth, computedConstraints.maxHeight),
           devicePixelRatio: view.devicePixelRatio),
+      */
+      // configuration: ViewConfiguration.fromView(view),
+      configuration: ViewConfiguration(
+        physicalConstraints: physicalConstraints,
+        logicalConstraints: physicalConstraints / view.devicePixelRatio,
+        devicePixelRatio: view.devicePixelRatio,
+      ),
       view: view,
     );
 
